@@ -44,6 +44,7 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 - [Repository ownership](governance/repositories.yaml)
 - [Repository policy](governance/REPOSITORY_POLICY.md)
 - [Release manifests](releases/README.md)
+- [Publication and push policy](governance/PUBLICATION_POLICY.md)
 
 ## Related Repositories
 
