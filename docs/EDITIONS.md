@@ -24,16 +24,26 @@ The base owns the kernel, hardware enablement and base userland.
 
 | Edition | Base | Role | Cadence | Exit semantics | Status |
 |---|---|---|---|---|---|
-| Arch x86_64 | Arch Linux | Primary development machine; also inference | Rolling; monthly ISO snapshot (planned) | Remove `linxira-*`, return to vanilla Arch | Current |
-| Ubuntu interim validation | 26.10, then 27.04 / 27.10 if needed | Validate apt backend, desktop, drivers, ARM allowlist | Follows Ubuntu interims; 9 months | Reimage; layer removable | Validation |
-| Ubuntu LTS (future) | 26.04 LTS or 28.04 LTS | Inference, scientific computing, Chinese GPUs | LTS point releases + upstream security | Removable derivative, not rolling | Pending |
+| Arch x86_64 | Arch Linux | Primary development machine; also inference | Rolling; monthly ISO snapshot (planned) | Remove `linxira-*`, return to vanilla Arch | Current mainline; the only committed product line |
+| Ubuntu (possible direction) | A future Ubuntu LTS, evaluated only after Ubuntu ships a stable release with a 7.x kernel | Not committed; at most an internal apt-backend / exit-semantics proof of concept | No schedule; not necessarily in the coming years | Must stay removable if ever started | Uncommitted |
+| Arch Linux ARM (planned) | Arch Linux ARM | ARM edition for special-chip devices | No fixed date | If started, must stay removable | Planned (after x86 mainline stabilizes; no fixed date) |
 
 NixOS is **not** a product line. Zeta already provides Nix builds; use upstream
 Nix in a container or VM. Do not maintain a NixOS configuration, flake or
 distribution promise.
 
-Validation images are labelled “validation build, not long-term support, EOL
-date”, kept out of the support matrix and given no long-term promise.
+There is currently no Ubuntu image and no schedule for one. Ubuntu is a
+possible direction, not a product promise; internal apt-backend or
+exit-semantics prototypes do not constitute a product commitment. Only after
+Ubuntu publishes a stable release whose kernel has entered 7.x will we evaluate
+whether to build a long-term support edition on its LTS.
+
+**Planned: Arch Linux ARM edition.** Linxira OS plans to maintain an ARM
+edition based on [Arch Linux ARM](https://archlinuxarm.org/) for devices with
+special chips. It is not released yet and has no fixed date; planned after the
+x86 mainline stabilizes. Linxira OS is not affiliated with or endorsed by the
+Arch Linux ARM project. This is not a current product commitment and is not an
+official Arch Linux ARM edition.
 
 Non-goals:
 
@@ -49,26 +59,11 @@ Non-goals:
 - **Arch**: monthly ISO snapshot of the rolling repository. The snapshot is a
   build artifact, not a new distribution release. Users keep rolling after
   install. Versioning: `YYYY.MM`.
-- **Ubuntu interim**: validation images only, following 26.10 → 27.04 → 27.10.
-  Each has a 9-month lifetime and must be migrated or retired before EOL.
-- **Ubuntu LTS**: LTS point releases + upstream security updates. ISO refresh at
-  point releases; no monthly ISO requirement. Versioning:
-  `26.04.x-linxira.N`.
+- **Ubuntu**: not committed and not scheduled. Only after Ubuntu publishes a
+  stable release whose kernel has entered 7.x will we evaluate whether to build
+  a long-term support edition on its LTS. Ubuntu's own release cadence is
+  external background only, not a Linxira plan.
 - **NixOS**: not applicable.
-
-### Ubuntu timeline (authoritative external facts)
-
-- 26.04 LTS: released 2026-04-23; standard security maintenance to 2031-05;
-  ESM to 2036.
-- 26.10: released 2026-10; 9-month support ends 2027-07.
-- 27.04 “Tenacious T-Rex”: 2027-04-22; 9-month interim.
-- 27.10: October 2027; interim.
-- Next LTS: 28.04 (April 2028).
-
-There is no 2027 LTS. The decision point for moving to LTS is the 26.04.2 point
-release (2027-02-18): if HWE brings kernel 7.3 and hardware validation passes,
-switch the long-term baseline to 26.04 LTS. Otherwise continue validation on
-27.04 and retire 26.10 before 2027-07.
 
 ## 4. Repository and contract boundaries
 
@@ -85,11 +80,12 @@ Arch edition repositories:
 `packages`, `linxira-iso-direct`, `linxira-hooks`, `linxira-update`,
 `linxira-keys`, `linxira-packages`, `linxira-wsl`.
 
-Ubuntu edition repositories (planned):
+Ubuntu edition repositories (only if Ubuntu ever becomes a committed line;
+currently no schedule):
 
 - `linxira-ubuntu-packaging` — `debian/` packaging for all `linxira-*` sources;
 - `linxira-ubuntu-iso` — Ubuntu Base + live/autoinstall profile (only if a full
-  image is needed; the interim phase may validate via a setup tool instead);
+  image is needed; internal proof-of-concept work may use a setup tool instead);
 - apt backend for `linxira-components` (package inside the components repo or a
   dedicated adapter repo);
 - vendor driver integration (Chinese GPU, DGX/N1X) as reviewed packages.
@@ -129,5 +125,5 @@ adapters and build profiles.
   watch does zero-token triage and never uploads.
 - **Catalog completeness**: every preinstalled or recommended application has a
   catalog entry with source, license, trust level and per-edition target.
-- **Kernel ownership**: Arch uses the official kernel; Ubuntu uses HWE/vendor
-  kernels; no custom kernel without automation.
+- **Kernel ownership**: Arch uses the official kernel; if an Ubuntu line is ever
+  committed, it uses HWE/vendor kernels; no custom kernel without automation.

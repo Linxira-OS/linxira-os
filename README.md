@@ -8,6 +8,10 @@
 **Linxira OS is a Linux workstation distribution for scientific and AI
 workflows.**
 
+> **New to Linux?** We strongly recommend starting with [Linux Mint](https://linuxmint.com/). Once you are comfortable with Linux, try an Arch-based distribution such as [CachyOS](https://cachyos.org/) before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience. See the [Beginner's Guide](https://linxira-os.github.io/en/docs/newbie/).
+
+> **Planned: Arch Linux ARM edition.** Linxira OS plans to maintain an ARM edition based on [Arch Linux ARM](https://archlinuxarm.org/) for devices with special chips. It is not released yet and has no fixed date; planned after the x86 mainline stabilizes. Linxira OS is not affiliated with or endorsed by the Arch Linux ARM project.
+
 The baseline uses packages and tooling from the official Arch Linux repositories.
 Live media, the installed target, and first-online completion are separate
 delivery scopes. Phase 1 ships exactly two desktops — Plasma and COSMIC — plus a
@@ -79,11 +83,9 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 - [linxira-pulse](https://github.com/BOHUYESHAN-APB/linxira-pulse) — archived; superseded by Zeta
 - [linxira-skills](https://github.com/Linxira-OS/linxira-skills)
 
-## Relationship Notice
+## Independence and Third-Party Trademarks
 
-Linxira OS is built directly on Arch Linux and is an independent project not
-affiliated with or endorsed by Arch Linux. Linxira OS is not affiliated with or
-endorsed by CachyOS.
+**Independence and third-party trademarks.** Linxira OS is an independent open-source project. It is not affiliated with, sponsored by, or endorsed by Arch Linux, Arch Linux ARM, the Arch Linux Project Lead, CachyOS, Linux Mint, KDE e.V., or any other upstream project. “Arch Linux” is used only descriptively to identify the upstream package baseline; Linxira OS does not distribute Arch Linux branding or claim official Arch Linux status. Linux is a registered trademark of Linus Torvalds; all other third-party names, marks, and logos belong to their respective owners. Recommendations of other distributions are independent opinions, not endorsements. Test images are provided as-is, without warranty; back up your data before installing.
 
 ---
 
@@ -92,6 +94,10 @@ endorsed by CachyOS.
 > **品牌声明：** Linxira™、Linxira OS™、Origin Frame（原点框）™、Zeta™ 与 Zeta LZ 标识™ 是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。衍生发行版必须改名并更换标识。详见[品牌资产政策](https://linxira-os.github.io/zh/docs/brand-assets/)与 [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md)。
 
 **Linxira OS 是一个面向科研与 AI 工作流的 Linux 工作站发行版。**
+
+> **Linux 新手？** 我们强烈推荐先从 [Linux Mint](https://linuxmint.com/) 入门。熟悉一定 Linux 之后，建议先使用 [CachyOS](https://cachyos.org/) 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。详见[新手向导](https://linxira-os.github.io/zh/docs/newbie/)。
+
+> **计划中：Arch Linux ARM 版本。** Linxira OS 后续计划基于 [Arch Linux ARM](https://archlinuxarm.org/) 维护 ARM 版本，用于适配部分特殊芯片设备；目前尚未发布，也没有固定日期，计划在 x86 主线稳定后推进。Linxira OS 与 Arch Linux ARM 项目无隶属或背书关系。
 
 当前基线直接使用 Arch Linux 官方仓库的软件包与工具链。Live ISO、正式目标系统和
 首次联网完成是三个独立交付范围。第一阶段只提供两个桌面 —— Plasma 与 COSMIC ——
@@ -110,3 +116,7 @@ diagnostic。故障修复已通过 clean-built Calamares 包和 disposable Btrfs
 ## Release readiness
 
 发布前检查与整改清单见 [发布前检查与整改清单](docs/PRE_RELEASE_AUDIT_2026-10.md)。
+
+## 独立性声明与第三方商标
+
+**独立性声明与第三方商标。** Linxira OS 是一个独立的开源项目，与 Arch Linux、Arch Linux ARM、Arch Linux 项目负责人、CachyOS、Linux Mint、KDE e.V. 或任何上游项目均无隶属、赞助或背书关系。“Arch Linux”仅用于说明上游软件包基线，Linxira OS 不分发 Arch Linux 品牌标识，也不声称官方 Arch Linux 身份。Linux 是 Linus Torvalds 的注册商标；其他第三方名称、商标与标识归各自所有者。对其他发行版的推荐仅代表独立观点，不构成背书。测试镜像按“现状”提供，不附带担保；安装前请备份数据。
