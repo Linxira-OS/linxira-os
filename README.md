@@ -2,6 +2,8 @@
 
 > **Name notice:** Linxira OS is unrelated to LinxISA, linx-isa, or any custom
 > instruction-set architecture project. It is an independent Linux distribution.
+>
+> **Brand notice:** Linxira™, Linxira OS™, Origin Frame™, Zeta™, and the Zeta LZ mark™ are unregistered trademarks and brand assets claimed through use by the Linxira OS project. Forks must rename and replace the marks. See the [Brand Asset Policy](https://linxira-os.github.io/en/docs/brand-assets/) and [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md).
 
 **Linxira OS is a Linux workstation distribution for scientific and AI
 workflows.**
@@ -21,9 +23,9 @@ kernel, update, and recovery products keep independent ownership boundaries.
 
 RC17 was rejected after a real disk installation exposed an initramfs failure,
 and remains frozen as a rejected diagnostic. The diagnosed fix passed clean
-Calamares packaging and disposable Btrfs dual-kernel target tests; the r-series
-rebuild that followed is the current downloadable test image (r17, 2026-09-30);
-no official release has been announced yet.
+Calamares packaging and disposable Btrfs dual-kernel target tests. The current
+test image is 2026.12.05, still a test build; no official release has been
+announced yet.
 
 ## Product Architecture
 
@@ -72,9 +74,9 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 
 ### Independent AI Projects
 
-- [extendai-lab-Studio](https://github.com/Linxira-OS/extendai-lab-Studio)
-- [extendai-lab-cli](https://github.com/Linxira-OS/extendai-lab-cli)
-- [linxira-pulse](https://github.com/Linxira-OS/linxira-pulse)
+- [extendai-lab-Studio](https://github.com/BOHUYESHAN-APB/extendai-lab-Studio) — archived; superseded by Zeta
+- [extendai-lab-cli](https://github.com/BOHUYESHAN-APB/extendai-lab-cli) — archived; superseded by Zeta
+- [linxira-pulse](https://github.com/BOHUYESHAN-APB/linxira-pulse) — archived; superseded by Zeta
 - [linxira-skills](https://github.com/Linxira-OS/linxira-skills)
 
 ## Relationship Notice
@@ -86,6 +88,8 @@ endorsed by CachyOS.
 ---
 
 ## 简体中文
+
+> **品牌声明：** Linxira™、Linxira OS™、Origin Frame（原点框）™、Zeta™ 与 Zeta LZ 标识™ 是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。衍生发行版必须改名并更换标识。详见[品牌资产政策](https://linxira-os.github.io/zh/docs/brand-assets/)与 [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md)。
 
 **Linxira OS 是一个面向科研与 AI 工作流的 Linux 工作站发行版。**
 
@@ -101,8 +105,8 @@ Plasma 与 COSMIC 的完整安装闭包。不计划增加其他桌面版本。
 
 RC17 因真实写盘安装中的 `crc32c-intel` initramfs 故障被拒绝，并冻结为 rejected
 diagnostic。故障修复已通过 clean-built Calamares 包和 disposable Btrfs 双内核 target
-验证；其后重建的 r 系列即为当前对外提供的测试镜像（r17，2026-09-30），尚未对外宣称正式版。
+验证；当前测试镜像为 2026.12.05，仍为测试版，未发布正式版。
 
 ## Release readiness
 
-发布前检查与整改清单见 [](docs/PRE_RELEASE_AUDIT_2026-10.md)。
+发布前检查与整改清单见 [发布前检查与整改清单](docs/PRE_RELEASE_AUDIT_2026-10.md)。

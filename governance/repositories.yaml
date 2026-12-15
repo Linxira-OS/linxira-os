@@ -1,82 +1,116 @@
 schemaVersion: 1
-updated: "2026-11-30"
+updated: "2026-12-10"
 organization: "Linxira-OS"
+
+# owner 字段记录 GitHub 上的真实所有者(2026-12-10 用 gh repo view 核实)。
+# 历史条目可能位于个人账号下,不能按 organization 字段推断,一律以 owner 为准。
 
 repositories:
   - name: linxira-os
+    owner: Linxira-OS
     lifecycle: active
     owns: [product-architecture, repository-governance, support-matrix, release-manifests]
   - name: linxira-iso-direct
+    owner: Linxira-OS
     lifecycle: active
     owns: [live-profile, installer-configuration, target-manifests, iso-build]
   - name: packages
+    owner: Linxira-OS
     lifecycle: active
     owns: [pkgbuilds, package-ci, signed-repository-publication]
   - name: linxira-packages
+    owner: Linxira-OS
     lifecycle: active
     owns: [package-repository-hosting, repository-metadata]
   - name: linxira-keys
+    owner: Linxira-OS
     lifecycle: active
     owns: [signing-keys, keyring-distribution]
   - name: linxira-catalog
+    owner: Linxira-OS
     lifecycle: active
     owns: [catalog-schema, applications, capabilities, presets, desktop-metadata]
   - name: linxira-components
+    owner: Linxira-OS
     lifecycle: active
     owns: [transaction-planning, confirmation, privileged-apply, receipts]
   - name: linxira-package-center
+    owner: Linxira-OS
     lifecycle: active
     owns: [package-center-ui, installed-state-presentation]
   - name: linxira-component-manager
+    owner: Linxira-OS
     lifecycle: active
     owns: [component-manager-ui, capability-state-presentation]
   - name: linxira-gaming-manager
+    owner: Linxira-OS
     lifecycle: active
     owns: [gaming-library, compatibility-launch, user-backup]
   - name: linxira-update
+    owner: Linxira-OS
     lifecycle: active
     owns: [system-update, update-status, update-tray]
   - name: linxira-completion-agent
+    owner: Linxira-OS
     lifecycle: active
     owns: [first-online-plan-presentation, completion-state, transaction-delegation]
   - name: linxira-hwd-detector
+    owner: Linxira-OS
     lifecycle: active
     upstream: "CachyOS/chwd@1.23.0"
     owns: [read-only-hardware-detection, hardware-fact-contract]
   - name: linxira-hardware-driver-manager
+    owner: Linxira-OS
     lifecycle: active
     owns: [driver-policy-ui, kernel-dkms-report, driver-plan]
   - name: linxira-kernel-manager
+    owner: Linxira-OS
     lifecycle: active
     owns: [kernel-policy-ui, boot-state-report, kernel-plan]
   - name: linxira-recovery-diagnostics
+    owner: Linxira-OS
     lifecycle: active
     owns: [recovery-readiness, repair-plan, private-support-bundle]
   - name: linxira-crash-watch
+    owner: Linxira-OS
     lifecycle: active
     owns: [crash-diagnosis, crash-window, debug-workspace]
   - name: linxira-welcome
+    owner: Linxira-OS
     lifecycle: active
     owns: [welcome-status, lifecycle-guidance, fixed-tool-routing]
   - name: linxira-config-hub
+    owner: Linxira-OS
     lifecycle: active
     owns: [linxira-cli, diagnostics, runtime-adapters, source-adapters, ssh-network-plans]
   - name: linxira-shell
+    owner: Linxira-OS
     lifecycle: active
     owns: [shell-profiles, starship-themes, terminal-color-schemes]
   - name: linxira-artwork
+    owner: Linxira-OS
     lifecycle: active
     owns: [brand-assets, terminal-artwork, visual-policy]
+  # 构建期输入,非包:iso-direct 的 build-direct-iso.sh 直接读取该目录下的
+  # linxira.plymouth 等主题文件,缺文件即 exit 2,因此不进包发布链。
+  - name: linxira-plymouth-theme
+    owner: Linxira-OS
+    lifecycle: active
+    owns: [plymouth-boot-theme]
   - name: linxira-hooks
+    owner: Linxira-OS
     lifecycle: review-required
     owns: [pacman-hooks, reboot-state]
   - name: linxira-wiki
+    owner: Linxira-OS
     lifecycle: active
     owns: [user-documentation]
   - name: Linxira-OS.github.io
+    owner: Linxira-OS
     lifecycle: active
     owns: [public-website, publication-endpoint]
   - name: linxira-wsl
+    owner: Linxira-OS
     lifecycle: active
     owns: [wsl-distribution-image, wsl-rootfs-build]
   - name: linxira-hello
@@ -87,52 +121,83 @@ repositories:
     lifecycle: deprecated
     supersededBy: linxira-iso-direct
     owns: []
+  # 2026-12-10 用户决定：产品功能由 Zeta 承担；仓库已归档，不重建、不迁回 org。
   - name: extendai-lab-cli
-    lifecycle: independent
+    owner: BOHUYESHAN-APB
+    lifecycle: deprecated
+    supersededBy: linxira-zeta
     owns: [extendai-cli]
   - name: extendai-lab-Studio
-    lifecycle: independent
+    owner: BOHUYESHAN-APB
+    lifecycle: deprecated
+    supersededBy: linxira-zeta
     owns: [extendai-studio]
   - name: linxira-pulse
-    lifecycle: independent
+    owner: BOHUYESHAN-APB
+    lifecycle: deprecated
+    supersededBy: linxira-zeta
     owns: [ai-assistant]
   - name: linxira-skills
+    owner: Linxira-OS
     lifecycle: independent
     owns: [skill-platform]
+  - name: linxira-bio-sdk
+    owner: Linxira-OS
+    lifecycle: independent
+    owns: [bio-sdk]
+  - name: linxira-knowledge-base
+    owner: Linxira-OS
+    lifecycle: independent
+    owns: [knowledge-base]
+  - name: linxira-zeta
+    owner: Linxira-OS
+    lifecycle: independent
+    owns: [zeta]
+  - name: TSP-sdk
+    owner: Linxira-OS
+    lifecycle: independent
+    owns: [tsp-sdk]
 
-  # 归档不等于退休。以下 9 个是内容/配置文件仓：平时很少改，归档只为防误触。
-  # 需要改动时先在 GitHub 取消归档，改完可以再归档；任何时候都可以重新激活。
+  # 以下 8 个内容/配置仓已删除,2026-12-10 核实 GitHub 返回 404。
+  # 保留 owns 作为历史归属记录;删除理由见文末删除记录。
   - name: linxira-fish-config
-    lifecycle: paused
+    lifecycle: deleted
     owns: [fish-shell-configuration]
   - name: linxira-zsh-config
-    lifecycle: paused
+    lifecycle: deleted
     owns: [zsh-shell-configuration]
   - name: linxira-gnome-settings
-    lifecycle: paused
+    lifecycle: deleted
     owns: [gnome-desktop-defaults]
   - name: linxira-kde-settings
-    lifecycle: paused
+    lifecycle: deleted
     owns: [kde-plasma-defaults]
   - name: linxira-hypr-noctalia
-    lifecycle: paused
+    lifecycle: deleted
     owns: [hyprland-desktop-defaults]
   - name: linxira-niri-noctalia
-    lifecycle: paused
+    lifecycle: deleted
     owns: [niri-desktop-defaults]
-  - name: linxira-mangowc-dms
-    lifecycle: paused
-    owns: [mangowc-desktop-defaults]
   - name: linxira-settings
-    lifecycle: paused
+    lifecycle: deleted
     owns: [system-settings-defaults]
   - name: linxira-wallpapers
-    lifecycle: paused
+    lifecycle: deleted
     owns: [wallpaper-assets]
 
+  # 已删除(2026-12-09):linxira-mangowc-dms —— 未接入打包链/构建链,ISO 与包清单均无引用,
+  # 仅剩文档记录;删除前状态 lifecycle paused,内容为 mango/DMS skel 配置。
   # 已删除(2026-10-28):linxira-calamares、linxira-rate-mirrors —— 确认被取代且无引用。
   # 删除前状态:lifecycle deprecated,upstream 分别指向 CachyOS/cachyos-calamares
   # 与 archlinux/rate-mirrors;当前构建使用 Arch 官方 calamares + iso-direct 内置品牌。
+  # 已删除(2026-12-10 核实 GitHub 404):fish-config、zsh-config、gnome-settings、
+  # kde-settings、hypr-noctalia、niri-noctalia、settings、wallpapers —— 内容已并入
+  # iso skel/artwork,不重建。
+  # 另:linxira-hello、linxira-iso 同日核实同为 404,但保留 deprecated 条目以记录
+  # supersededBy 迁移来源,故未改为 deleted。
+  # 另:Linxira-OS/.github 是组织级配置仓(default 分支 main),不承载代码/发布契约,
+  # 现有 schema 无法表达"仅组织 profile 与模板、无 owns"的语义,故不登记为条目;
+  # 需要时直接访问 https://github.com/Linxira-OS/.github 。
 
 plannedProductsWithoutRepository:
   - system-transaction-service

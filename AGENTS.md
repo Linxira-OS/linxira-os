@@ -43,7 +43,7 @@
 - **构建/发布仓**:`linxira-iso-direct`(ISO 构建)、`packages`(PKGBUILD + CI)、
   `linxira-packages`(签名仓托管)、`iso-release`(镜像)
 - **配置/内容仓**:gnome-settings、kde-settings、fish-config、zsh-config、
-  hypr/niri-noctalia、mangowc-dms、wallpapers、plymouth-theme、artwork、settings ——
+  hypr/niri-noctalia、wallpapers、plymouth-theme、artwork、settings ——
   **多数未接入打包链**,不要默认它们会随 ISO 发布
 - **外部上游**:`linxira-calamares`、shelly(不随链)
 - **独立**:`linxira-zeta`(稳定前不进链)、`linxira-skills`、`linxira-bio-sdk` 等
@@ -54,7 +54,7 @@
 
 - 多数仓库默认 `main`
 - `master`:`linxira-os`、`linxira-artwork`、`linxira-hooks`、`linxira-hypr-noctalia`、
-  `linxira-niri-noctalia`、`linxira-mangowc-dms`、`linxira-plymouth-theme`、
+  `linxira-niri-noctalia`、`linxira-plymouth-theme`、
   `linxira-rate-mirrors`、`linxira-settings`、`linxira-wiki`、`linxira-zsh-config`、
   `Linxira-OS.github.io`
 - `develop`:`linxira-gnome-settings`、`linxira-kde-settings`、`linxira-wallpapers`
@@ -69,9 +69,16 @@
   GitHub raw 拉取)。正确流程:**改 yaml → push linxira-os → 重跑生成脚本**。
   直接手改 manifest 会挂 wiki CI 的 `test_generated_manifest_is_current`。
 - **版本号唯一来源**是各仓根目录的 `VERSION` 文件,别在 README 里另写一份。
-- **发布状态口径**:迄今所有镜像(含 r17 / 2026-09-30)均为**测试版**,未对外宣称
-  正式版。正式发布需 release manifest 证据(见 `linxira-os/releases/README.md`);
+- **发布状态口径**:当前测试镜像为 2026.12.05，仍为**测试版**；迄今所有镜像均为测试版，
+  未发布正式版。正式发布需 release manifest 证据(见 `linxira-os/releases/README.md`);
   从下一次构建起随构建产出,不回溯补建。
+
+### 决策记录（ADR）
+
+- 位置 `linxira-os/docs/adr/`,索引 [`docs/adr/README.md`](docs/adr/README.md),模板 `docs/adr/template.md`。
+- 文件名 `NNNN-kebab-case.md`,四位零填充,序号不复用;只记录**已作出**的决策,没有决策就不建记录。
+- 必须写:公共 API / 数据模型、安全与提权边界、依赖或许可变更、不可逆迁移、发布范围与口径。
+- 未决决策保持 `Status: Proposed`,不得按已生效描述;状态变更就地改记录并更新索引表。
 
 ## 5. 发布链(全自动,勿手工介入)
 
@@ -86,7 +93,7 @@
 
 - **禁止**在 PKGBUILD 引入 `cachyos` / `aur` / `seafoam` 仓库引用(check-boundaries.sh 会拒)
 - **LF 行尾**:`PKGBUILD` 与 `.sh` 必须 LF(makepkg 解析需要)
-- 改 PKGBUILD 的 `_commit` 或 `sha256sums` 后,**必须同步** `scripts/check-boundaries.sh` 里的哈希
+- `scripts/check-boundaries.sh` 只做语义边界(禁止 `cachyos`/`aur`/`seafoam` 输入、身份/权限/依赖关系)与 PKGBUILD 结构校验,**不再持有包级 `_commit`/`sha256` 哈希**;上游 bump 后无需同步该脚本
 - `_commit` 与 `sha256` 必须**同时**更新(只改一个必挂)
 - **不要 `git add -A`**:只加具体文件名,防止带入 `.pkg.tar.zst` / `src/` / `pkg/` 等产物
 - **提权只走 `linxira-components` + polkit**:不直接 `sudo`/`su`/`doas`/`run0`;只读命令免提权
@@ -99,7 +106,7 @@
 
 - **S 档(治理与发布核心)**:`linxira-os`、`linxira-wiki`、`linxira-iso-direct`、`packages`、`linxira-packages`、`linxira-keys`、`iso-release`
 - **A 档(系统源仓)**:catalog、components、component-manager、config-hub、completion-agent、gaming-manager、hardware-driver-manager、hwd-detector、kernel-manager、package-center、recovery-diagnostics、crash-watch、update、welcome、hooks、artwork、rate-mirrors
-- **B 档(内容/配置仓)**:fish-config、zsh-config、gnome-settings、kde-settings、hypr-noctalia、niri-noctalia、mangowc-dms、settings、wallpapers、plymouth-theme、wsl
+- **B 档(内容/配置仓)**:fish-config、zsh-config、gnome-settings、kde-settings、hypr-noctalia、niri-noctalia、settings、wallpapers、plymouth-theme、wsl
 - **已有独立规范(保留,未按档位重写)**:`linxira-bio-sdk`、`linxira-skills`、`Linxira-OS.github.io`、`linxira-zeta`
 - **C 档(不写)**:`linxira-calamares`(外部上游)、`org-github`(组织级配置)
 
@@ -118,7 +125,6 @@
 - `paused`（仅防误触）：`linxira-fish-config`、`linxira-zsh-config`、`linxira-gnome-settings`、
   `linxira-kde-settings`、`linxira-hypr-noctalia`、`linxira-niri-noctalia`、`linxira-settings`、
   `linxira-wallpapers`。
-- 已取消归档：`linxira-mangowc-dms`（2026-10-28，DMS 开始菜单 logo 修复）。
 - `deprecated`（真被取代）：`linxira-calamares`（改用 Arch 官方 calamares + iso-direct 内置品牌）、
   `linxira-rate-mirrors`。
 

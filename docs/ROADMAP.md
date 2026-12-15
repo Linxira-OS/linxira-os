@@ -21,7 +21,7 @@
 - [x] Zeta 完整版进入独立仓（`[linxira-zeta]`，签名可校验）
 - [x] 目标系统默认安装 Zeta，并登记附加仓以便随 `update` 升级
 - [x] 构建期生成许可三件套（WSL 镜像已验证）
-- [ ] ISO 用新包集实跑一遍（最后一次 ISO 是 2026-09-30 的 r17）
+- [ ] ISO 用新包集实跑一遍（当前测试镜像 2026.12.05，仍为测试版）
 - [ ] 构建期生成 release manifest（字段见 `releases/manifest.schema.json`）
 
 ### P2 — 验收（QEMU，SeaBIOS + OVMF，虚拟盘）
@@ -37,7 +37,7 @@
 - [ ] 门 4 首次启动：装好的系统进入桌面，`update` 可执行
 - [ ] 门 5 Package Center：装一个包、卸一个包，事务完整
 - [ ] 门 6 恢复：Timeshift 建快照并还原；live 镜像能救援；GRUB 能列出快照
-- [ ] 门 7 完整性：包签名校验通过，已安装文件与包清单一致
+- [ ] 门 7 完整性：ISO 签名可验签且指纹相符；包签名校验通过，已安装文件与包清单一致
 
 ### P3 — 修复与复跑
 
@@ -49,7 +49,11 @@
 
 ### Release
 
-- [ ] ISO、SHA-256 校验和、签名
+- [ ] ISO 镜像（含许可三件套）
+- [ ] SHA-256 校验和（`SHA256SUMS`，`sha256sum -c` 通过；`--sign` 构建总是产出）
+- [ ] 签名：构建以 `--sign --signing-key <指纹>` 为每个 ISO 产出 `.iso.sig`，并产出
+      `SHA256SUMS.sig`；`scripts/verify-release.sh` 验签通过且指纹相符 ——
+      签名流程已实现并写入 [ADR 0003](adr/0003-sign-release-isos.md)，待下一版构建实跑验证
 - [ ] release manifest（源码提交、包清单、仓库索引哈希、ISO 哈希、许可清单、构建者、各门结果）
 - [ ] 安装说明（简短，以安装器实际界面为准）
 - [ ] 已知限制与回滚说明（回滚 = Timeshift 快照还原）

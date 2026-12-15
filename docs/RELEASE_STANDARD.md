@@ -35,7 +35,8 @@
 4. 首次启动
 5. Package Center 事务
 6. 恢复路径(含 Timeshift 快照创建/还原、live-ISO 恢复)
-7. 包签名与已安装文件完整性校验
+7. 发布物签名与完整性:ISO 的 detached PGP 签名(`.iso.sig`)可验签且签名者指纹相符;
+   包签名与已安装文件完整性校验通过
 
 对应 `docs/ROADMAP.md` 的 `Verification` 与 `Release` 段;未全部勾选前,不得称 release。
 
@@ -52,6 +53,10 @@
   由 `packages/scripts/generate-notices.py` 在构建期从 pacman 数据库生成;
   manifest 的 `notices` / `sourceOffer` / `licenseManifest` 三个 artifact 字段
   绑定其路径与 SHA-256。任何 Linxira 包缺 `/usr/share/licenses/<包名>/` 即为构建缺陷。
+- **签名证据**:manifest schema 目前没有签名字段,不得向其塞未声明字段
+  (`additionalProperties: false`)。`.iso.sig`、`SHA256SUMS` 与 `SHA256SUMS.sig`
+  的路径、哈希与签名者指纹记录在发布说明与
+  [`releases/README.md`](../releases/README.md) 的证据表中。
 - `acceptance: rejected-diagnostic` 的记录可保留,但不作为 release candidate。
 - **从下一次构建起**,构建过程随构建一并产出这些证据;已被拒绝或已丢失的历史构建
   **不回溯补建**。
@@ -60,6 +65,36 @@
 
 - 签名密钥金库在工作区根 `.keys/` —— **禁止提交、禁止外传**。
 - 包文件与仓库库文件(`.db` / `.files`)必须签名;keyring 随 `[linxira]` 仓库分发。
+- **ISO detached 签名(2026-12-10 起强制)**:每个对外分发的镜像(测试版与正式版)
+  都必须在同一目录发布 `<iso>.sig`,签名对象是 ISO 本体。构建脚本以
+  `--sign --signing-key <指纹>` 启用(`--sign` 缺少 `--signing-key` 直接报 usage),
+  可用 `--gnupg-home <DIR>` 指定密钥环。签名成功后对本次构建产出的每个 `.iso`
+  生成 `<iso>.sig`,并同时产出 `SHA256SUMS` 与 `SHA256SUMS.sig`;
+  ISO、`SHA256SUMS` 与两个签名文件一并发布。任一签名或验签失败,整个构建失败。
+- 验签与指纹核对(缺一不可):
+  ```
+  ./linxira-iso-direct/scripts/verify-release.sh --key <主钥指纹> \
+    --input <iso> --signature <iso>.sig
+  ./linxira-iso-direct/scripts/verify-release.sh --key <主钥指纹> \
+    --input SHA256SUMS --signature SHA256SUMS.sig
+  sha256sum -c SHA256SUMS
+  ```
+  等价的直接 gpg 操作:
+  ```
+  gpg --verify <iso>.sig <iso>
+  gpg --verify SHA256SUMS.sig SHA256SUMS
+  sha256sum -c SHA256SUMS
+  gpg --fingerprint <signer>
+  ```
+  发布说明必须给出验签公钥的指纹,并与 [ADR 0003](adr/0003-sign-release-isos.md) 一致:
+  主钥 `E1A4 155F 457D 1481 CA85 EE6B F9D1 5773 9534 BC29`,
+  签名子钥 `D477 286C 296F 1E1C 3573 5E52 B22D F3E6 3627 4191`(2027-08-04 到期)。
+  指纹不符、密钥已过期,或 `gpg` 报 `BAD` / `ERRSIG` / `EXPKEYSIG`,一律视为验签失败,
+  该镜像不得发布,门 7 不通过。
+- 私钥只由构建者的 keyring / 金库提供(例如 `GNUPGHOME`),**不入仓、不进 CI 产物**;
+  签名脚本不得要求把口令写进脚本、环境文件或日志。
+- ISO 签名只证明来源与完整性,不改变产物口径:未通过第 3 节全部 7 门并具备 manifest 的镜像
+  仍是测试版。
 
 ## 6. 回滚
 
