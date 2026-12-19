@@ -55,3 +55,4 @@ Context/Decision 正文。
 | 0001 | 为仓库登记表增加 owner 与 deleted 生命周期 | Accepted | 2026-12-10 | [0001-registry-schema-owner-and-deleted.md](0001-registry-schema-owner-and-deleted.md) |
 | 0002 | 废弃并归档 extendai-lab-cli、extendai-lab-Studio、linxira-pulse | Accepted | 2026-12-10 | [0002-deprecate-extendai-lab-and-pulse.md](0002-deprecate-extendai-lab-and-pulse.md) |
 | 0003 | 为发布用 ISO 生成 detached PGP 签名 | Accepted | 2026-12-10 | [0003-sign-release-isos.md](0003-sign-release-isos.md) |
+| 0004 | 将 Arch Linux ARM 版本标记为无限期耽搁 | Accepted | 2026-12-19 | [0004-defer-arch-linux-arm-edition.md](0004-defer-arch-linux-arm-edition.md) |

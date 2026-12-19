@@ -10,7 +10,7 @@ workflows.**
 
 > **New to Linux?** We strongly recommend starting with [Linux Mint](https://linuxmint.com/). Once you are comfortable with Linux, try an Arch-based distribution such as [CachyOS](https://cachyos.org/) before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience. See the [Beginner's Guide](https://linxira-os.github.io/en/docs/newbie/).
 
-> **Planned: Arch Linux ARM edition.** Linxira OS plans to maintain an ARM edition based on [Arch Linux ARM](https://archlinuxarm.org/) for devices with special chips. It is not released yet and has no fixed date; planned after the x86 mainline stabilizes. Linxira OS is not affiliated with or endorsed by the Arch Linux ARM project.
+> **Indefinitely deferred: Arch Linux ARM edition.** The previously planned Arch Linux ARM edition is indefinitely deferred; Linxira OS will revisit it only after NVIDIA ships its next-generation DGX and the project has sufficient budget. It is not released, has no fixed date, and is not a current product commitment. Linxira OS is not affiliated with or endorsed by the Arch Linux ARM project.
 
 The baseline uses packages and tooling from the official Arch Linux repositories.
 Live media, the installed target, and first-online completion are separate
@@ -97,7 +97,7 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 
 > **Linux 新手？** 我们强烈推荐先从 [Linux Mint](https://linuxmint.com/) 入门。熟悉一定 Linux 之后，建议先使用 [CachyOS](https://cachyos.org/) 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。详见[新手向导](https://linxira-os.github.io/zh/docs/newbie/)。
 
-> **计划中：Arch Linux ARM 版本。** Linxira OS 后续计划基于 [Arch Linux ARM](https://archlinuxarm.org/) 维护 ARM 版本，用于适配部分特殊芯片设备；目前尚未发布，也没有固定日期，计划在 x86 主线稳定后推进。Linxira OS 与 Arch Linux ARM 项目无隶属或背书关系。
+> **无限期耽搁：Arch Linux ARM 版本。** 原计划的 Arch Linux ARM 版本无限期搁置；仅在 NVIDIA 发布下一代 DGX 且项目具备相应预算后再重新评估。目前尚未发布，没有固定日期，也不是当前产品承诺。Linxira OS 与 Arch Linux ARM 项目无隶属或背书关系。
 
 当前基线直接使用 Arch Linux 官方仓库的软件包与工具链。Live ISO、正式目标系统和
 首次联网完成是三个独立交付范围。第一阶段只提供两个桌面 —— Plasma 与 COSMIC ——

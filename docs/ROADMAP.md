@@ -82,11 +82,15 @@
   且只做一个镜像，cloud-init 作为可选 datasource，不做 cloud/非 cloud 两份资产。
 - Welcome 数据驱动 System 页：读取 `capabilities.json` 的 `welcome` 元数据渲染入口；
   当前 welcome 仍以应用目录为主，未接入。
-- Arch Linux ARM 版本：计划基于 Arch Linux ARM，用于适配部分特殊芯片设备；
-  目前尚未发布，没有固定日期，在 x86 主线稳定后评估推进。Linxira OS 与
-  Arch Linux ARM 项目无隶属或背书关系，也不是 Arch Linux ARM 官方版本。
 - 国内可达的包镜像 / CDN：`linxira-packages` 由 GitHub Pages 提供，国内链路不稳定；
   计划整仓镜像到国内可达的静态存储（Cloudflare R2 自定义域名或自建 Worker 代理），
   pacman 配多 `Server` 做主备切换，签名校验保持 `Required`。zeta 的 release 资产体积大，
   免费额度不够，等有预算时再评估自建 Cloudflare + 购买额度；GitHub 仍是唯一构建源，
   镜像只做分发，不改变发布链。
+
+## 无限期耽搁
+
+- Arch Linux ARM 版本（无限期耽搁）：原计划基于 Arch Linux ARM 适配部分特殊芯片设备；
+  现无限期搁置，仅在 NVIDIA 发布下一代 DGX 且项目具备相应预算后再重新评估。目前尚未发布，
+  没有固定日期，也不是当前产品承诺。Linxira OS 与 Arch Linux ARM 项目无隶属或背书关系，
+  也不是 Arch Linux ARM 官方版本。见 [ADR 0004](adr/0004-defer-arch-linux-arm-edition.md)。

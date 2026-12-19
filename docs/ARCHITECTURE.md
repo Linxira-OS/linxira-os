@@ -169,7 +169,7 @@ versioned as part of the operating-system base migration.
 
 - No custom or optimized kernel — the official Arch `linux` and `linux-lts` only
 - No `x86-64-v3/v4` package replacement (no ALHP-style repackaging)
-- No ARM support
+- No ARM support in the current release scope; the Arch Linux ARM edition is indefinitely deferred ([ADR 0004](adr/0004-defer-arch-linux-arm-edition.md))
 - No CachyOS binary repositories or redistributed CachyOS packages
 - No self-hosted replacement for the full Arch repositories
 - No Secure Boot guarantee
