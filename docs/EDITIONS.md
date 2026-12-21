@@ -1,8 +1,8 @@
 # Editions and build strategy
 
 Status: working document (2026-11-10). User-facing announcements:
-[site](https://linxira-os.github.io/zh/blog/editions-and-build-strategy/) and
-[wiki](https://linxira-os.github.io/linxira-wiki/editions/).
+[site](https://linxira.github.io/zh/blog/editions-and-build-strategy/) and
+[wiki](https://linxira.github.io/linxira-wiki/editions/).
 
 This document defines the edition boundaries. It is the governance reference
 for repository placement, transaction backends, release cadence and support

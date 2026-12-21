@@ -3,12 +3,12 @@
 > **Name notice:** Linxira OS is unrelated to LinxISA, linx-isa, or any custom
 > instruction-set architecture project. It is an independent Linux distribution.
 >
-> **Brand notice:** Linxira™, Linxira OS™, Origin Frame™, Zeta™, and the Zeta LZ mark™ are unregistered trademarks and brand assets claimed through use by the Linxira OS project. Forks must rename and replace the marks. See the [Brand Asset Policy](https://linxira-os.github.io/en/docs/brand-assets/) and [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md).
+> **Brand notice:** Linxira™, Linxira OS™, Origin Frame™, Zeta™, and the Zeta LZ mark™ are unregistered trademarks and brand assets claimed through use by the Linxira OS project. Forks must rename and replace the marks. See the [Brand Asset Policy](https://linxira.github.io/en/docs/brand-assets/) and [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md).
 
 **Linxira OS is a Linux workstation distribution for scientific and AI
 workflows.**
 
-> **New to Linux?** We strongly recommend starting with [Linux Mint](https://linuxmint.com/). Once you are comfortable with Linux, try an Arch-based distribution such as [CachyOS](https://cachyos.org/) before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience. See the [Beginner's Guide](https://linxira-os.github.io/en/docs/newbie/).
+> **New to Linux?** We strongly recommend starting with [Linux Mint](https://linuxmint.com/). Once you are comfortable with Linux, try an Arch-based distribution such as [CachyOS](https://cachyos.org/) before Linxira OS — we stay close to the native Arch Linux experience and expect some Linux experience. See the [Beginner's Guide](https://linxira.github.io/en/docs/newbie/).
 
 > **Indefinitely deferred: Arch Linux ARM edition.** The previously planned Arch Linux ARM edition is indefinitely deferred; Linxira OS will revisit it only after NVIDIA ships its next-generation DGX and the project has sufficient budget. It is not released, has no fixed date, and is not a current product commitment. Linxira OS is not affiliated with or endorsed by the Arch Linux ARM project.
 
@@ -74,7 +74,7 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 ### Bioinformatics
 
 - [linxira-bio-sdk](https://github.com/Linxira-OS/linxira-bio-sdk) — Local-first bioinformatics analysis platform with 50+ analysis capabilities
-  - [Website](https://linxira-os.github.io/bio-sdk/) · [Wiki](https://github.com/Linxira-OS/linxira-bio-sdk/wiki)
+  - [Website](https://linxira.github.io/bio-sdk/) · [Wiki](https://github.com/Linxira-OS/linxira-bio-sdk/wiki)
 
 ### Independent AI Projects
 
@@ -91,11 +91,11 @@ conflict with the Phase 1 architecture, the Phase 1 document is authoritative.
 
 ## 简体中文
 
-> **品牌声明：** Linxira™、Linxira OS™、Origin Frame（原点框）™、Zeta™ 与 Zeta LZ 标识™ 是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。衍生发行版必须改名并更换标识。详见[品牌资产政策](https://linxira-os.github.io/zh/docs/brand-assets/)与 [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md)。
+> **品牌声明：** Linxira™、Linxira OS™、Origin Frame（原点框）™、Zeta™ 与 Zeta LZ 标识™ 是 Linxira OS 项目通过使用主张的未注册商标与品牌资产。衍生发行版必须改名并更换标识。详见[品牌资产政策](https://linxira.github.io/zh/docs/brand-assets/)与 [TRADEMARKS.md](https://github.com/Linxira-OS/linxira-artwork/blob/master/TRADEMARKS.md)。
 
 **Linxira OS 是一个面向科研与 AI 工作流的 Linux 工作站发行版。**
 
-> **Linux 新手？** 我们强烈推荐先从 [Linux Mint](https://linuxmint.com/) 入门。熟悉一定 Linux 之后，建议先使用 [CachyOS](https://cachyos.org/) 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。详见[新手向导](https://linxira-os.github.io/zh/docs/newbie/)。
+> **Linux 新手？** 我们强烈推荐先从 [Linux Mint](https://linuxmint.com/) 入门。熟悉一定 Linux 之后，建议先使用 [CachyOS](https://cachyos.org/) 等 Arch Linux 发行版，再来使用 Linxira OS——我们更接近原生 Arch Linux 的体验，需要一定的 Linux 经验。详见[新手向导](https://linxira.github.io/zh/docs/newbie/)。
 
 > **无限期耽搁：Arch Linux ARM 版本。** 原计划的 Arch Linux ARM 版本无限期搁置；仅在 NVIDIA 发布下一代 DGX 且项目具备相应预算后再重新评估。目前尚未发布，没有固定日期，也不是当前产品承诺。Linxira OS 与 Arch Linux ARM 项目无隶属或背书关系。
 

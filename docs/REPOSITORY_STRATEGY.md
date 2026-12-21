@@ -54,7 +54,7 @@ The client configuration is:
 ```ini
 [linxira]
 SigLevel = Required DatabaseOptional
-Server = https://linxira-os.github.io/packages/$arch
+Server = https://linxira.github.io/packages/$arch
 ```
 
 The repository is enabled only after `linxira-keyring` installs the approved
