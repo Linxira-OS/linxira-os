@@ -2,7 +2,7 @@
 
 状态：产品架构已于 2026-07-20 确认，尚未全部实现。
 
-更新时间：2026-07-20
+更新时间：2026-07-20（2026-12-22 由 ADR 0005 修订 Node.js/npm/Bun 基线政策）
 
 ## 1. 这次重新理解后的产品目标
 
@@ -551,14 +551,16 @@ Nix。每个变更计划显示旧值、新值、信任、TLS、签名影响、sc
 - 服务和 firewall 变化在同一计划中明确显示。
 - 远程连接时不得先关闭旧端口造成锁死。
 
-## 12. Node/npm 和第三方运行时政策
+## 12. Node.js/npm/Bun 和第三方运行时政策
 
-- Node.js/npm 本身有可接受的开源许可，可由 Arch 官方包提供。
-- 它们不属于 Live ISO 和离线基础的必要内容。
-- 可在安装器开发分类或安装后 Package Center 选择 Node LTS + npm。
+- Node.js、npm 与 Bun 本身有可接受的开源许可，由 Arch 官方包提供；按
+  [ADR 0005](adr/0005-node-npm-bun-baseline.md) 作为标准目标基线与 WSL 镜像的预装
+  运行时。Live ISO 与纯 Arch 最小安装不包含。
+- 运行时随 pacman 更新；npm registry 中每个包有独立许可证、生命周期脚本和可变版本，
+  属于外部生态 opt-in。
 - npm registry 配置属于 CLI source adapter。
-- npm registry 中每个包有独立许可证、生命周期脚本和可变版本，属于外部生态 opt-in。
-- 禁止 `sudo npm -g` 作为 Linxira 工作流；推荐用户 scope、lockfile 和 integrity。
+- 日常工具使用用户 scope、lockfile 和 integrity；禁止 `sudo npm -g` 作为 Linxira
+  工作流。
 - Miniforge、Nix、Flatpak remote、AUR 和 Proton 同样按外部信任根处理，不静默 bootstrap。
 
 ## 13. 游戏、Wine、Proton 和驱动

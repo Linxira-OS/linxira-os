@@ -56,3 +56,4 @@ Context/Decision 正文。
 | 0002 | 废弃并归档 extendai-lab-cli、extendai-lab-Studio、linxira-pulse | Accepted | 2026-12-10 | [0002-deprecate-extendai-lab-and-pulse.md](0002-deprecate-extendai-lab-and-pulse.md) |
 | 0003 | 为发布用 ISO 生成 detached PGP 签名 | Accepted | 2026-12-10 | [0003-sign-release-isos.md](0003-sign-release-isos.md) |
 | 0004 | 将 Arch Linux ARM 版本标记为无限期耽搁 | Accepted | 2026-12-19 | [0004-defer-arch-linux-arm-edition.md](0004-defer-arch-linux-arm-edition.md) |
+| 0005 | 在标准目标基线与 WSL 预装 Node.js、npm 和 Bun | Accepted | 2026-12-22 | [0005-node-npm-bun-baseline.md](0005-node-npm-bun-baseline.md) |
